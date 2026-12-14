@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Under the Same Stars — For Saanvi Sharma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101426;--purple:#211D38;--pink:#F1B6D0;--star:#FFF1D6;--text:#F8F3FA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,var(--purple),var(--navy) 70%) fixed;color:var(--text);font-family:Nunito,system-ui,sans-serif;line-height:1.75;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hearts span{position:absolute;bottom:-30px;color:var(--pink);opacity:0;animation:float linear infinite}
+@keyframes float{0%{transform:translateY(0) rotate(-10deg);opacity:0}15%{opacity:.5}100%{transform:translateY(-110vh) rotate(15deg);opacity:0}}
+.wrap{position:relative;z-index:2}
+/* opening */
+#intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .9s,transform .9s}
+#intro.gone{opacity:0;transform:scale(1.08);pointer-events:none;position:absolute;inset:0}
+.tag{font-family:Quicksand,sans-serif;font-weight:600;letter-spacing:.18em;font-size:.8rem;color:var(--pink);opacity:0;animation:in 1.4s .8s forwards}
+h1{font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.15;color:var(--star);margin:14px 0 6px;text-shadow:0 0 30px rgba(241,182,208,.45);opacity:0;animation:in 1.6s 1.6s forwards}
+.sub{font-family:Quicksand,sans-serif;font-size:1.15rem;opacity:0;animation:in 1.4s 2.6s forwards}
+.sub b{font-weight:600;color:var(--pink)}
+.orn{letter-spacing:.7em;color:var(--star);margin:22px 0;opacity:0;animation:in 1.4s 3.2s forwards}
+.btn{font-family:Fredoka,sans-serif;font-size:1.05rem;color:var(--navy);background:var(--pink);border:0;border-radius:999px;padding:13px 30px;cursor:pointer;box-shadow:0 0 24px rgba(241,182,208,.5);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 0 38px rgba(241,182,208,.8)}
+.btn:focus-visible,.pill:focus-visible,.music:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+#intro .btn{opacity:0;animation:in 1.4s 3.8s forwards}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* letter */
+#letter{display:none;max-width:720px;margin:0 auto;padding:40px 18px 90px}
+#letter.show{display:block}
+.card{background:linear-gradient(160deg,rgba(33,29,56,.92),rgba(16,20,38,.92));border:1px solid rgba(241,182,208,.28);border-radius:26px;padding:30px 26px 34px;box-shadow:0 0 60px rgba(241,182,208,.16),0 20px 60px rgba(0,0,0,.5);transform-origin:50% 60%;animation:pop 1.3s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes pop{0%{opacity:0;transform:translateY(120px) scale(.2) rotate(-8deg)}60%{opacity:1;transform:translateY(-10px) scale(1.04) rotate(1deg)}100%{opacity:1;transform:none}}
+.seal{width:54px;height:54px;border-radius:50%;margin:-58px auto 14px;display:grid;place-items:center;background:var(--pink);color:#a8446f;font-size:1.5rem;box-shadow:0 0 28px rgba(241,182,208,.7)}
+.head{text-align:center;margin-bottom:20px}
+.head h2{font-family:Fredoka,sans-serif;font-weight:500;font-size:1.8rem;color:var(--star)}
+.head p{font-family:Quicksand,sans-serif;color:var(--pink);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
+.pill{font-family:Quicksand,sans-serif;font-weight:600;font-size:.85rem;color:var(--text);background:transparent;border:1px solid rgba(241,182,208,.4);border-radius:999px;padding:7px 14px;cursor:pointer;transition:.25s}
+.pill.on{background:var(--pink);color:var(--navy);box-shadow:0 0 18px rgba(241,182,208,.5)}
+.panel{display:none}
+.panel.on{display:block;animation:in .8s both}
+.panel h3{font-family:Fredoka,sans-serif;font-weight:500;font-size:1.4rem;line-height:1.35;color:var(--star);margin-bottom:16px}
+.panel p{margin-bottom:15px;font-size:1.05rem;max-width:62ch}
+.step{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:10px}
+.btn.ghost{background:transparent;color:var(--pink);border:1px solid var(--pink);box-shadow:none;font-size:.95rem;padding:9px 20px}
+.more{margin-top:8px}
+.hidden-msg{max-height:0;overflow:hidden;opacity:0;transition:max-height 1s,opacity 1s,margin .6s;font-family:Quicksand,sans-serif;font-weight:600;color:var(--pink);background:rgba(241,182,208,.09);border-radius:16px;padding:0 18px}
+.hidden-msg.open{max-height:260px;opacity:1;padding:16px 18px;margin-top:16px}
+#final{text-align:center;margin-top:28px}
+#closing{display:none;margin-top:20px;font-family:Fredoka,sans-serif;font-size:1.25rem;color:var(--star);text-shadow:0 0 20px rgba(241,182,208,.6)}
+#closing.open{display:block;animation:in 1.2s both}
+#closing small{display:block;font-family:Quicksand,sans-serif;font-size:.95rem;color:var(--pink);margin-top:6px}
+.top{display:block;margin:26px auto 0;font-family:Quicksand,sans-serif;font-weight:600;background:none;border:0;color:var(--pink);cursor:pointer;font-size:.95rem}
+.music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;display:none;align-items:center;gap:8px;font-family:Quicksand,sans-serif;font-weight:600;color:var(--text);background:rgba(33,29,56,.9);border:1px solid rgba(241,182,208,.45);border-radius:999px;padding:9px 16px;cursor:pointer;backdrop-filter:blur(6px)}
+.music.show{display:flex}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="hearts" id="hearts"></div>
+
+<div class="wrap">
+  <section id="intro">
+    <div class="tag">✦ UNDER THE SAME STARS ✦</div>
+    <h1>Saanvi Sharma.</h1>
+    <p class="sub"><b>My favourite star.</b> ♡<br>A little something I made for you.</p>
+    <div class="orn">✧ ⋆ ✦ ⋆ ✧</div>
+    <button class="btn" id="open">Open your little letter ♡</button>
+  </section>
+
+  <main id="letter">
+    <div class="card">
+      <div class="seal">♡</div>
+      <div class="head"><h2>Under the Same Stars ✦</h2><p>For my Saanvi Sharma. 🩷</p></div>
+      <nav id="nav">
+        <button class="pill on">01 Proud 🩷</button>
+        <button class="pill">02 Nothing changes ♡</button>
+        <button class="pill">03 Take care 🫂</button>
+        <button class="pill">04 My day 😭</button>
+      </nav>
+
+      <article class="panel on">
+        <h3>01 — Do you know how proud I am of you?</h3>
+        <p>Meri pyaari mamma, I genuinely don't think you realise how proud I am of you. Like, seeing you study, put in so much effort, manage everything and still keep trying makes me SO happy. Sometimes I just think, wow, meri pyaari Saanvi is working so hard, and I genuinely feel so proud.</p>
+        <p>I love seeing you grow, I love seeing you try, and I love the way you keep going even when things aren't easy. And please don't think that your efforts go unnoticed. I notice them, shonu. Even the little things. I'm so proud of you, and I hope you know how much you mean to me. I love you so much, meri jaan. 🩷</p>
+        <div class="more">
+          <button class="btn ghost" data-more>Little more love ✦</button>
+          <div class="hidden-msg">Psst… you are the brightest star in my whole sky, Saanvi. Even on your tiredest day. 🌟🩷</div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>02 — Nothing changes, okay?</h3>
+        <p>Listen, meri pyaari Saanvi, whether tomorrow's paper goes amazingly well or not, nothing changes between us. NOTHING.</p>
+        <p>If you do really well, I'll be SO happy for you. I'll congratulate you, celebrate with you and tell you a hundred times how proud I am.</p>
+        <p>And if things don't go the way you expected? I'll still congratulate you. I'll still be proud of you because you tried, you showed up and you worked hard.</p>
+        <p>I'm not here just for your marks, your academic achievements or your successful days. I CARE ABOUT YOU. YOU, meri jaan. Not just your studies, not just your results.</p>
+        <p>Good days, bad days, happy moments, difficult moments — I'll be here through all of them. You never have to feel that one exam can change how much I love you.</p>
+      </article>
+
+      <article class="panel">
+        <h3>03 — Now please take care of yourself, mamma. 🥹</h3>
+        <p>I know you're tired, meri pyaari mamma. You've caught a cold, your head is hurting, and you probably don't even feel like studying right now.</p>
+        <p>But you've got your English pre-board tomorrow, and I know there's still revision to do. So please, take it one thing at a time. Don't overwhelm yourself by looking at the entire syllabus together. Study what you reasonably can, revise your important topics and take little breaks.</p>
+        <p>And PLEASE look after yourself too. Drink something warm, get some rest and don't ignore your health. You don't have to exhaust yourself to prove that you're trying.</p>
+        <p>I believe in you so much, shonu. Trust yourself, read your questions carefully and give the paper your best. I'm rooting for you. ALWAYS. 🫂</p>
+      </article>
+
+      <article class="panel">
+        <h3>04 — Anyway, let me tell you about my day. 😭</h3>
+        <p>BROOO, you have absolutely no idea what happened today.</p>
+        <p>So I woke up in the morning and went to school. First period was Maths, and I was sitting near sir. And guess what? Sir decided to make me clean the entire classroom. 😭</p>
+        <p>Bhai, he literally handed me a broom and made me clean every corner, even the walls and all those spiderwebs. And THEN he sent me to the girls' side as well. LIKE SIR, WHY AM I CLEANING THE GIRLS' SIDE NOW? 😭</p>
+        <p>So I went there and cleaned all the cobwebs. Sir was telling everyone that the boys would have to do the cleaning every week. Later, I told sir about the whole situation, and he started explaining how these things shouldn't be taken lightly. BRO, WHAT EVEN WAS THAT CONVERSATION? 😭</p>
+        <p>Then Urdu period came, and we mostly just sat there talking nonsense. Chemistry came after that, and I got into trouble because I couldn't answer something. Physics was next, and then Computer. Sir took a test, and somehow I managed to write all the definitions even though I wasn't properly prepared.</p>
+        <p>English was actually okay. Ma'am made us write, and then I had to stand up and recite. Thankfully, I managed that too.</p>
+        <p>Islamic Studies period was mostly spent trying to memorise things because another test was coming up.</p>
+        <p>Then I finally came home. There was a whole food situation at Dada Bua's place, but eventually I managed to eat. After that, I went back to doing my usual mysterious work.</p>
+        <p>Around four, I came home, and my internet stopped working. So I quietly went to sleep. Then Abdullah, my bonuu, came and woke me up asking for the password. BRO, I DIDN'T EVEN KNOW THE PASSWORD MYSELF. 😭</p>
+        <p>I went back to sleep, Papa woke me up later, and then I found out I got 18 out of 36 in my Quran test. EXACTLY HALF. And Papa obviously had things to say about it. 😭</p>
+        <p>Later we went to get petrol, came back, ate, and Abdullah started trying to use my computer again. AND THEN MY KEYBOARD STARTED ACTING UP. Yaar, this keyboard is genuinely testing my patience.</p>
+        <p>And now, after ALL THAT, I'm sitting here making this little website for you.</p>
+        <p>I hope you're happy reading this, meri pyaari mamma. I miss you SO MUCH. I hope your papers finish soon, and I genuinely hope every single one goes amazingly well.</p>
+        <p>Please feel better soon, shonu. Take care of yourself, okay?</p>
+        <p>I love you so, so much, Saanvi Sharma. 🩷🪷</p>
+        <p><i>Always rooting for you. Under the same stars. ♡</i></p>
+        <div id="final"><button class="btn" id="finalBtn">One last wish ✦</button>
+          <div id="closing">Make a wish, Saanvi. I already did. ✨<small>May every star fall in your favour. Always yours, under the same stars. ♡</small></div>
+        </div>
+      </article>
+
+      <div class="step">
+        <button class="btn ghost" id="prev">← Back</button>
+        <button class="btn ghost" id="next">Next →</button>
+      </div>
+      <button class="top" id="top">↑ Back to the stars</button>
+    </div>
+  </main>
+</div>
+
+<button class="music" id="music" aria-label="Play or pause music">♫ <span>Play our song</span></button>
+<audio id="song" src="song.mp3" loop preload="none"></audio>
+
+<script>
+(function(){
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');
+let W,H,stars=[],shots=[],dpr=Math.min(devicePixelRatio||1,2);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.min(150,Math.floor(W*H/9000));
+  stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6.3,s:Math.random()*.02+.005}))}
+size();addEventListener('resize',size);
+function shoot(delay){setTimeout(()=>{const a=Math.PI*(.18+Math.random()*.14);const v=9+Math.random()*7;
+  shots.push({x:Math.random()*W*1.1,y:-20+Math.random()*H*.4,vx:Math.cos(a)*-v,vy:Math.sin(a)*v,life:1,len:90+Math.random()*90})},delay||0)}
+window.burst=function(n){for(let i=0;i<n;i++)shoot(i*200+Math.random()*150)};
+function draw(){cx.clearRect(0,0,W,H);
+  for(const s of stars){s.p+=s.s;const o=.45+.55*Math.sin(s.p);cx.globalAlpha=Math.max(.1,o);cx.fillStyle='#FFF1D6';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill()}
+  cx.globalAlpha=1;
+  for(let i=shots.length-1;i>=0;i--){const t=shots[i];t.x+=t.vx;t.y+=t.vy;t.life-=.008;
+    const m=Math.hypot(t.vx,t.vy),tx=t.x-t.vx/m*t.len,ty=t.y-t.vy/m*t.len;
+    const g=cx.createLinearGradient(t.x,t.y,tx,ty);g.addColorStop(0,'rgba(255,241,214,'+t.life+')');g.addColorStop(.35,'rgba(241,182,208,'+t.life*.6+')');g.addColorStop(1,'rgba(241,182,208,0)');
+    cx.strokeStyle=g;cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.moveTo(t.x,t.y);cx.lineTo(tx,ty);cx.stroke();
+    cx.shadowBlur=14;cx.shadowColor='#F1B6D0';cx.fillStyle='rgba(255,241,214,'+t.life+')';cx.beginPath();cx.arc(t.x,t.y,2.4,0,6.3);cx.fill();cx.shadowBlur=0;
+    if(t.life<=0||t.x<-200||t.y>H+200)shots.splice(i,1)}
+  requestAnimationFrame(draw)}
+draw();
+if(!still){burst(3);(function loop(){shoot();setTimeout(loop,2500+Math.random()*3500)})()}
+// hearts
+const hb=document.getElementById('hearts');
+for(let i=0;i<9;i++){const h=document.createElement('span');h.textContent=i%2?'♡':'✦';h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*14)+'px';h.style.animationDuration=(14+Math.random()*12)+'s';h.style.animationDelay=(Math.random()*14)+'s';hb.appendChild(h)}
+// opening
+const $=id=>document.getElementById(id);
+$('open').onclick=()=>{burst(9);$('intro').classList.add('gone');
+  setTimeout(()=>{$('letter').classList.add('show');scrollTo(0,0);$('music').classList.add('show')},1100)};
+// sections
+const pills=[...document.querySelectorAll('.pill')],panels=[...document.querySelectorAll('.panel')];let cur=0;
+function go(i){cur=Math.max(0,Math.min(3,i));pills.forEach((p,k)=>p.classList.toggle('on',k===cur));panels.forEach((p,k)=>p.classList.toggle('on',k===cur));
+  $('prev').style.visibility=cur?'visible':'hidden';$('next').style.visibility=cur<3?'visible':'hidden';
+  document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'start'});if(cur===3)burst(2)}
+pills.forEach((p,k)=>p.onclick=()=>go(k));$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('prev').style.visibility='hidden';
+// extras
+document.querySelector('[data-more]').onclick=e=>{document.querySelector('.hidden-msg').classList.add('open');e.target.style.display='none';burst(2)};
+$('finalBtn').onclick=e=>{$('closing').classList.add('open');e.target.style.display='none';burst(16)};
+$('top').onclick=()=>{go(0);scrollTo({top:0,behavior:'smooth'})};
+// music
+const song=$('song'),mb=$('music');
+mb.onclick=()=>{if(song.paused){song.play().catch(()=>{});mb.lastElementChild.textContent='Pause'}else{song.pause();mb.lastElementChild.textContent='Play our song'}};
+})();
+</script>
+</body>
+</html>
